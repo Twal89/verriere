@@ -13,6 +13,7 @@ L'appli informe. Elle ne conseille pas d'acheter ou de vendre.
 3. **Settings › Pages** : source **Deploy from a branch**, branche **main**, dossier **/ (root)**, puis **Save**.
 4. L'appli est en ligne au bout de quelques minutes à l'adresse `https://<compte>.github.io/verriere/`.
 5. Sur un téléphone, ouvre cette adresse puis ajoute-la à l'écran d'accueil. Elle marche ensuite même sans réseau.
+6. Si, sur iPhone, le haut de l'écran paraît flou ou caché, supprime l'icône et ajoute-la à nouveau : l'iPhone garde les réglages du jour où l'icône a été posée.
 
 ## Mettre à jour les chiffres
 

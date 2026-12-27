@@ -6,9 +6,10 @@
 <meta name="description" content="Les comptes des entreprises et des pays ramenés à ta paie, les fonds ouverts comme des immeubles.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0f13">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
+<!-- Ne pas ajouter ici « apple-mobile-web-app-status-bar-style » : iOS floute alors tout le haut de l’écran. -->
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Verrière">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -24,14 +25,14 @@
 @font-face{font-family:"Noto Serif Display";src:url(police-titre.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(police-texte.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(police-italique.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
-:root{color-scheme:dark;
+:root{color-scheme:dark;--haut:env(safe-area-inset-top,0px);
 --bg:#0e0f13;--pan:#16171c;--pan2:#1f2027;--lin:rgb(255 255 255/.085);--lin2:rgb(255 255 255/.17);
 --ink:#f7f2e9;--mut:#aca79e;--or:#ecc891;--orf:rgb(236 200 145/.12);
 --e:#c89335;--e3:#f5cc83;--f:#da5475;--f3:#f79ab0;--p:#8675d4;--p3:#bcb0f7;
 --gr:#3b3d47;--gr2:#7d808d;--au:#b9ab91;--fo:#2a2b33;--v:#63cfa0;--dit:#ded7ca;--jg:#34363f;
 --t:"Noto Serif Display",Didot,Georgia,serif;--s:Figtree,system-ui,-apple-system,sans-serif;--ry:22px}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scroll-padding-top:120px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-padding-top:calc(120px + var(--haut));-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.5 var(--s);overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
 h1,h2{font-family:var(--t);font-weight:500;line-height:1.1;letter-spacing:-.008em;text-wrap:balance}
@@ -48,7 +49,10 @@ p{text-wrap:pretty}b,strong{font-weight:600}
 
 /* en-tête et navigation */
 /* le flou est sur un calque à part : sinon la barre du bas se calerait sur l’en-tête */
-.top{position:sticky;top:0;z-index:20}.top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(14 15 19/.84);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+/* --haut : la place de l’heure et de la batterie. La couleur est posée sur .top lui-même : c’est elle qu’iOS reprend derrière l’heure.
+   Sur téléphone, le haut de l’en-tête est plein, pour qu’on ne voie pas où l’un finit et où l’autre commence. */
+.top{position:sticky;top:0;z-index:20;padding-top:var(--haut);background:rgb(14 15 19/.84)}.top::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+@media(max-width:859px){.top::before{background:linear-gradient(rgb(14 15 19),rgb(14 15 19/0))}}
 .top .w{display:flex;align-items:center;gap:10px;height:62px}
 .lxq{display:grid;place-items:center;width:42px;height:42px;border-radius:21px;color:var(--mut);background:var(--pan2);box-shadow:inset 0 0 0 1px var(--lin);text-decoration:none;flex:none}.lxq span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lxq[aria-current]{color:var(--or);background:var(--orf)}.lxq{order:3}.sans-g [data-n=etats]{display:none}.sans-g .tabs{grid-template-columns:repeat(4,1fr)}
 .logo{display:flex;align-items:center;gap:9px;font:500 24px/1 var(--t);letter-spacing:-.01em;text-decoration:none;min-height:44px}.logo svg{width:32px;height:21px;margin-top:-2px}
@@ -170,7 +174,7 @@ p{text-wrap:pretty}b,strong{font-weight:600}
 .puces{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}.puces .mu{font-size:15px;line-height:1.35;flex:1;min-width:150px}
 .pu{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;background:var(--pan2);box-shadow:inset 0 0 0 1px var(--lin2);font-size:15px;font-weight:500;line-height:1.15;text-align:left}
 .pu .ic{width:20px;height:20px;color:var(--or)}.pu .ic.pt{width:13px;height:13px;color:var(--mut);margin-left:1px}.pu.on{background:var(--orf);box-shadow:inset 0 0 0 1px rgb(236 200 145/.38);padding-right:13px}
-.colle{position:sticky;top:62px;z-index:10;background:rgb(14 15 19/.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--lin)}.colle .noms{padding:0 8px}
+.colle{position:sticky;top:calc(62px + var(--haut));z-index:10;background:rgb(14 15 19/.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--lin)}.colle .noms{padding:0 8px}
 .clair{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;margin:18px 0 0;padding:18px 18px 19px;background:linear-gradient(135deg,rgb(236 200 145/.17),rgb(236 200 145/.05) 60%);border-radius:var(--ry);box-shadow:inset 0 0 0 1px rgb(236 200 145/.24)}
 .clair .bg{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#ffe6b4,#d69f45);color:#2b1c06;box-shadow:0 0 24px rgb(236 180 90/.35)}.clair h2{font-size:23px;align-self:center}.clair p{grid-column:1/-1;margin-top:6px}
 .grp{padding-top:36px;margin-bottom:2px;scroll-margin-top:150px;outline:0}
@@ -179,7 +183,7 @@ p{text-wrap:pretty}b,strong{font-weight:600}
 .sauts{display:flex;gap:6px;margin:0 -16px;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none}.sauts::-webkit-scrollbar{display:none}.sauts:empty{display:none}
 .sauts button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;font-size:14px;font-weight:500;color:var(--mut);background:var(--pan2);box-shadow:inset 0 0 0 1px var(--lin)}.sauts button:hover{color:var(--or)}
 /* ce qui se compare, et ce qui ne se compare pas */
-.cmpr{display:flex;gap:8px;margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--mut)}.cmpr .ic{width:18px;height:18px;margin-top:1px;color:#98938b}.cmpr b{color:#d9d2c6}.cmpr.al .ic{color:var(--f3)}.bpro>.cmpr:first-child{margin-top:0}:is(#situ,.duelc)>.cmpr{margin-top:14px;font-size:14.5px}
+.cmpr{display:flex;gap:8px;margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--mut)}.cmpr .ic{width:18px;height:18px;margin-top:1px;color:#98938b}.cmpr b{color:#d9d2c6}.cmpr.al .ic{color:var(--f3)}.bpro>.cmpr:first-child{margin-top:0}:is(#situ-e,#situ-f,#situ-g,.duelc)>.cmpr{margin-top:14px;font-size:14.5px}
 /* la grille : une ligne par sujet, une petite barre par colonne */
 .gri{grid-column:1/-1}.gl h4{text-align:left}.gl{padding:11px 0 12px;border-top:1px solid var(--lin)}.gl:first-child{border:0;padding-top:0}.gl h4{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:0 8px;font-size:15px;font-weight:500;line-height:1.25;color:var(--mut)}.gl h4 .ic{width:20px;height:20px;color:var(--or)}.gl h4 small{display:block;font-size:12.5px}
 .gc{padding:0 7px}.gc b{display:block;font-size:15.5px;line-height:1.2;letter-spacing:-.012em}.gc b small{font-weight:400;font-size:12.5px;color:var(--mut)}.gc i{display:block;height:7px;margin-top:5px;border-radius:4px;background:#24252d;overflow:hidden}.gc u{display:block;height:100%;border-radius:4px}.gc .cbl{background:linear-gradient(90deg,var(--e),var(--e3))}.gc .crg{background:linear-gradient(90deg,var(--f),var(--f3))}.gc .cvi{background:linear-gradient(90deg,var(--p),var(--p3))}.gc .cve{background:linear-gradient(90deg,#3fa87a,#8fe3bf)}
@@ -1585,7 +1589,7 @@ rang('travaux','Tes travaux et agrandissements',pa('travaux',M.inv,eu()),barres(
 const reperes=L=>{const T=[...new Set(L.map(e=>e.rep).filter(Boolean))];return`Repères : ${T.map(r=>`${r.n.toLowerCase()}, ${eur(r.m/100*S.paie)}`).join(' ; ')}. Moyenne de ${T[0].nb?'plusieurs entreprises':'son métier'}${T[0].ou?', '+T[0].ou:''}${T[0].d?', '+T[0].d:''}, <a href="${/^https?:/.test(T[0].u)?T[0].u:'#donnees'}" target="_blank" rel="noopener">${T[0].s}</a>.`};
 const coursDe=L=>{const D=[...new Set(L.map(e=>e.dpx).filter(Boolean))];return D.length===1?` Cours du ${jour(D[0])}.`:D.length?` Cours relevés entre le ${jour(D.sort()[0])} et le ${jour(D[D.length-1])}.`:''};
 /* une ligne de raccourcis vers les grandes parties, sous les noms */
-const sauts=t=>{const b=$('sauts-'+t);if(b)b.innerHTML=[...$('rangs-'+t).querySelectorAll('.grp')].map(h=>`<button data-saut="${h.id}">${h.textContent}</button>`).join('')};
+const sauts=t=>{const b=$('sauts-'+t);if(b)b.innerHTML=[...$('rangs-'+t).querySelectorAll('.grp')].map(h=>{h.id+='-'+t;return`<button data-saut="${h.id}">${h.textContent}</button>`}).join('')};
 
 function recitF(L){if(L.length<2)return`${L[0].n} : ${L[0].nb} occupants et ${eur(L[0].fr*100)} de charges par an pour 10 000 €. Ajoute un autre fonds pour comparer.`;
 const c=L.filter(f=>ok(f.fr)).sort((a,b)=>b.fr-a.fr),i=[...L].sort((a,b)=>vit(b)-vit(a)),a=i[0],z=i[i.length-1],s=[];
@@ -1648,7 +1652,7 @@ return`<div class="fil" aria-hidden="true">${A.filter(x=>x!==e&&x!==y).concat(y&
 /* i : clé, t : titre, v : valeur, s : précision, f : mesure, g : comment écrire celle de l’autre */
 const tuile=(T,x)=>{const y=face(x);return(i,t,v,s,f,g)=>`<div class="tu"><div class="tt">${badge('m-'+i)}${info(i,t)}</div><h3>${t}</h3><b>${v}</b><small>${s}</small>${filDe(T,x,f,y)}${y&&g?`<p class="vs"><i></i><span>${nomx(y)}</span><b>${ok(f(y))?g(f(y)):'–'}</b></p>`:''}${PRO[i]?.[2]?`<p class="pt">${PRO[i][0]} <b>${PRO[i][2](x)}</b></p>`:''}</div>`};
 /* la fiche, comparée à une autre au choix : toutes les tuiles montrent les deux */
-const situation=(t,x,h)=>{const L=TT[t].L().filter(y=>y!==x),y=face(x,t),di=t==='e'&&y&&y.s!==x.s;return`<section id="situ"><h2>Sa situation</h2>${y?`<div class="avec"><label for="avec">Comparer avec</label><span class="sel"><select id="avec" data-avec="${t}">${L.map(z=>`<option value="${z.k}"${z===y?' selected':''}>${z.n}</option>`).join('')}</select>${ic('bas')}</span></div><p class="mu lg3"><span><i class="ici"></i>${nomx(x)}</span><span><i class="face"></i>${nomx(y)}</span>${L.length>1?`<span><i></i>${L.length===2?'l’autre':'les autres'}</span>`:''}</p>${di?`<p class="cmpr al">${ic('att')}<span><b>Deux métiers différents.</b> ${fin('Crédits, travaux, gain et prix ne se jugent pas avec la même règle.')}</span></p>`:''}`:'<div style="height:14px"></div>'}<div class="tuiles">${h}</div>${y?`<div class="bts"><a class="btn cl" href="#${TT[t].vue}" data-face="${t}:${x.k}:${y.k}">${ic('m-duel')}Le face à face complet</a></div>`:''}</section>`};
+const situation=(t,x,h)=>{const L=TT[t].L().filter(y=>y!==x),y=face(x,t),di=t==='e'&&y&&y.s!==x.s;return`<section id="situ-${t}"><h2>Sa situation</h2>${y?`<div class="avec"><label for="avec-${t}">Comparer avec</label><span class="sel"><select id="avec-${t}" data-avec="${t}">${L.map(z=>`<option value="${z.k}"${z===y?' selected':''}>${z.n}</option>`).join('')}</select>${ic('bas')}</span></div><p class="mu lg3"><span><i class="ici"></i>${nomx(x)}</span><span><i class="face"></i>${nomx(y)}</span>${L.length>1?`<span><i></i>${L.length===2?'l’autre':'les autres'}</span>`:''}</p>${di?`<p class="cmpr al">${ic('att')}<span><b>Deux métiers différents.</b> ${fin('Crédits, travaux, gain et prix ne se jugent pas avec la même règle.')}</span></p>`:''}`:'<div style="height:14px"></div>'}<div class="tuiles">${h}</div>${y?`<div class="bts"><a class="btn cl" href="#${TT[t].vue}" data-face="${t}:${x.k}:${y.k}">${ic('m-duel')}Le face à face complet</a></div>`:''}</section>`};
 const gestes=(t,x)=>{const dans=S[t].includes(x.k),seul=dans&&S[t].length<2;return`<div class="bts" style="margin:0">${seul?'':`<button class="btn${dans?' cl':''}" data-p${t}="${x.k}">${ic(dans?'x':'plus')}${dans?'Retirer du panier':'Ajouter au panier'}</button>`}<a class="btn cl" href="#${TT[t].vue}">Comparer</a>${DANS_CLAUDE?'':`<button class="btn cl" data-part="${x.k}">${ic('part')}Partager</button>`}</div>`};
 const TI={cgr:'dep',crg:'m-interets',cgr2:'m-impots',cpi:'autres',cbl:'m-reste'};
 const ticket=e=>{const u=x=>x/e.ca[0]*S.paie,perte=e.rn[0]<0,L=(e.tk?[['cgr','Faire tourner la maison',e.ro-e.ca[0]],[e.fin<0?'crg':'cbl',e.fin<0?'Intérêts et frais financiers':'Gains financiers',e.fin],['cgr2',e.imp>0?'Impôts rendus':'Impôts',e.imp],...e.aut.map(a=>['cpi',a[0],a[1]])]:[['cgr','Dépenses, intérêts et impôts',e.rn[0]-e.ca[0]]]).map(([c,t,v])=>[c,t,Math.round(u(v))]);
@@ -2071,7 +2075,7 @@ else if(d.cache){cache=!cache;listeChoix();$('cf').firstChild.focus({preventScro
 else{const c=d.pe?'e':d.pf?'f':'g',k=d.pe||d.pf||d.pg,dlg=t.closest('dialog');if(!bascule(c,k))return;avant[c]=null;dessine();scrollTo(0,y);if(dlg)listeChoix();const s=`[data-p${c}="${k}"]`;(dlg?$('cl').querySelector(s):V(E[ici]?'entreprise':F[ici]?'immeuble':G[ici]?'etat':ici).querySelector(s+',[data-choix]'))?.focus({preventScroll:true})}});
 $('dlg').addEventListener('close',()=>choix=null);
 /* « Comparer avec » : toutes les tuiles de la fiche changent d’un coup */
-document.addEventListener('change',ev=>{const s=ev.target.closest('[data-avec]');if(!s)return;const y=scrollY;S.cmp[s.dataset.avec]=s.value;dessine();scrollTo(0,y);$('avec')?.focus({preventScroll:true})});
+document.addEventListener('change',ev=>{const s=ev.target.closest('[data-avec]');if(!s)return;const y=scrollY;S.cmp[s.dataset.avec]=s.value;dessine();scrollTo(0,y);$('avec-'+s.dataset.avec)?.focus({preventScroll:true})});
 $('q').addEventListener('input',cherche);$('q').addEventListener('focus',cherche);$('ch-z').addEventListener('keydown',e=>{if(e.key==='Escape')$('res').hidden=true});
 $('pre').innerHTML=[1500,2000,2500,3500].map(x=>`<button class="pu" data-pr="${x}" style="padding-inline:16px">${eur(x)}</button>`).join('');
 $('b-paie').addEventListener('click',()=>{$('paie').value=S.paie;pPaie();$('dp-v').textContent=eur(S.paie);$('dlg-p').showModal()});

@@ -1,7 +1,7 @@
 /* Fait marcher l’appli sans connexion.
    Elle cherche toujours la version la plus récente en ligne, et ne se sert de la copie
    gardée sur l’appareil que si le réseau ne répond pas. Rien à changer à chaque mise à jour. */
-const COPIE = 'copie-4';
+const COPIE = 'copie-5';
 const FICHIERS = ['./', 'index.html', 'donnees.xlsx', 'manifest.json', 'police-texte.woff2', 'police-titre.woff2', 'police-italique.woff2', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(COPIE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
