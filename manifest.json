@@ -1,7 +1,7 @@
 {
   "name": "Verrière",
   "short_name": "Verrière",
-  "description": "Les comptes des entreprises ramenés à ta paie, les fonds ouverts comme des immeubles.",
+  "description": "Les comptes des entreprises et des pays ramenés à ta paie, les fonds ouverts comme des immeubles.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

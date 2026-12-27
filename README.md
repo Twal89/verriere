@@ -1,6 +1,6 @@
 # Verrière
 
-Une appli qui ramène les comptes d'une entreprise à ta paie, et ouvre un fonds comme un immeuble.
+Une appli qui ramène les comptes d'une entreprise ou d'un pays à ta paie, et ouvre un fonds comme un immeuble.
 
 Elle lit un seul fichier, `donnees.xlsx`. Quand l'Excel change, l'appli change. Il n'y a pas de code à toucher.
 
@@ -37,6 +37,16 @@ Les colonnes Secteur, Alcool, Tabac, Jeux d'argent, Défense, Pétrole, gaz, cha
 
 Pas de banque ni d'assurance dans cette feuille : leurs comptes ne se lisent pas de la même façon. Elles restent possibles à l'intérieur des fonds.
 
+## Le prix, la note, le durable
+
+Ces colonnes sont facultatives. Une case vide s'affiche « non renseigné » : l'appli n'invente rien.
+
+- **L'argent en caisse** : Flux de trésorerie disponible, avec sa définition dans la colonne d'à côté. Chaque entreprise a la sienne.
+- **Le prix** : Cours de l'action, Date du cours, Bénéfice par action, Dividende par action, Nombre d'actions. Quand l'année contient un gros élément exceptionnel, remplis aussi Bénéfice ajusté par action : l'appli montre les deux.
+- **La note** : S&P et Moody's. L'appli garde la plus basse et la traduit sur 20.
+- **Le durable** : émissions en tonnes, objectif validé par SBTi, note CDP, femmes dirigeantes.
+- **Métier de référence** : un nom de la feuille **Repères**. L'appli montre alors ce que garde d'habitude une entreprise de ce métier.
+
 ## Ajouter un fonds
 
 | Feuille | Quoi écrire |
@@ -53,17 +63,57 @@ Quatre colonnes sont prévues pour la **performance** (1, 3 et 5 ans, et leur da
 
 Avec **toutes** les lignes d'un fonds, laisse vides le nombre d'occupants et les quatre familles : l'appli les calcule. Pour une longue liste d'obligations, remplis la colonne Famille de la feuille Occupants avec « Prêt » et étire vers le bas.
 
+## Coller la liste complète d'un fonds
+
+Avec les dix premières lignes, l'appli ne peut pas garantir l'absence d'alcool ou de défense dans le reste. Elle affiche une fourchette. Avec la liste complète, elle donne un seul chiffre.
+
+1. Télécharge le fichier des positions sur le site du gérant, ou prends l'inventaire du rapport annuel.
+2. Dans l'Excel, crée une feuille, par exemple **Compo World**, et colle le fichier tel quel, avec ses titres de colonnes.
+3. Feuille **Fonds**, colonne **Feuille de composition** : écris le nom de cette feuille. Laisse vides le nombre d'occupants et les quatre familles.
+
+L'appli reconnaît les colonnes Nom, Poids, Secteur, Pays et ISIN, en français ou en anglais. La feuille **Annuaire** connaît déjà plus de 650 noms.
+
+Ce dépôt est public. Avant d'y mettre une liste complète, lis les conditions du site du gérant : plusieurs interdisent de la republier.
+
+Quand la règle du fonds interdit un sujet, écris-le dans **Exclusions écrites** : l'appli n'a alors pas besoin de la liste pour ce sujet.
+
+## Ajouter un État
+
+| Feuille | Quoi écrire |
+| --- | --- |
+| États | Une ligne, avec les chiffres du FMI pour l'année écoulée |
+| Comptes des États | Ses dépenses, ses recettes, qui détient sa dette, le budget de l'État central, la dette passée. Reprends les mêmes intitulés que pour les autres pays |
+| Sources | Le lien, à quoi il sert et sa date |
+
+Garde les mêmes sources pour tous les pays : c'est ce qui rend la comparaison juste.
+
+## Quand mettre à jour
+
+La feuille **Mises à jour** donne, pour chaque chiffre, la source officielle, le rythme et la date à laquelle le refaire. Elle dit aussi ce qui est à rafraîchir aujourd'hui.
+
+| Chiffre | Rythme |
+| --- | --- |
+| Comptes d'une entreprise | Une fois par an, en février ou mars |
+| Cours de l'action | Une fois par semaine ou par mois, le même jour pour toutes |
+| Fonds : composition, secteurs, pays | Une fois par mois, vers le 15 |
+| États : recettes, dépenses, dette | En avril et en octobre |
+| États : taux à dix ans | Une fois par mois |
+
+## L'onglet Trouver
+
+Il lit les mêmes feuilles. Rien à régler. Une entreprise sans chiffre pour un critère est classée « à vérifier », jamais écartée d'office.
+
 ## Les boutons « Éteins ce que tu évites »
 
 - **Secteurs et prêts à intérêt** : l'appli prend le poids publié par le fonds (feuille Répartitions et colonnes des quatre familles).
-- **Sujets sensibles** : l'appli cherche parmi les occupants saisis, avec les « oui » de la feuille Annuaire. Pour le pétrole, elle compte aussi tout le secteur énergie. Plus la liste d'un fonds est complète, plus le résultat est juste.
+- **Sujets sensibles** : l'appli cherche parmi les occupants saisis, avec les « oui » de la feuille Annuaire. Pour le pétrole, elle compte aussi tout le secteur énergie. Les occupants pas encore connus sont « en veilleuse » : d'où une fourchette, comme « 68 à 98 % ».
 - **Ce que tu veux** : un drapeau vert se lève sur les fonds ou les entreprises qui ont tout ce qui est coché.
 
 Les secteurs et les sujets sensibles déjà remplis dans l'Annuaire sont un premier tri. Relis-les avant de diffuser l'appli.
 
 ## Pour le bureau
 
-En bas des deux comparateurs : **Copier pour Excel** colle le tableau en termes de métier, **Imprimer ou PDF** sort une version claire sur papier blanc. Dans un face à face, **Copier ce résumé** donne le texte prêt à envoyer.
+En bas des trois comparateurs : **Copier pour Excel** colle le tableau en termes de métier, **Imprimer ou PDF** sort une version claire sur papier blanc. Dans un face à face, **Copier ce résumé** donne le texte prêt à envoyer.
 
 Les face à face proposés sur l'accueil se choisissent dans la feuille **Réglages**, ligne « Face à face proposés ».
 
@@ -78,6 +128,10 @@ Les face à face proposés sur l'accueil se choisissent dans la feuille **Régla
 | ETF : toutes les lignes | Site du gérant, rubrique positions ou composition |
 | Fonds : risque de 1 à 7, indice, réplication, revenus, PEA | DIC, le document d'informations clés |
 | Fonds : article SFDR, label | Prospectus ou fiche du fonds |
+| États : recettes, dépenses, dette, croissance | FMI, World Economic Outlook : [data.imf.org](https://data.imf.org/en/datasets/IMF.RES:WEO) |
+| États : dépenses par sujet, détenteurs de la dette | Eurostat pour l'Europe, FMI et Trésor américain pour les États-Unis |
+| États : climat, inégalités, santé | Banque mondiale : [data.worldbank.org](https://data.worldbank.org/) |
+| Objectifs climat validés | [sciencebasedtargets.org](https://sciencebasedtargets.org/target-dashboard) |
 
 ## Changer le nom ou l'adresse
 
@@ -101,6 +155,6 @@ Les face à face proposés sur l'accueil se choisissent dans la feuille **Régla
 | `manifest.json`, `icone-….png` | L'installation sur le téléphone |
 | `partage.png` | L'image affichée quand on partage le lien |
 | `police-….woff2` | Les polices |
-| `LICENCES.txt` | Licences des polices, des symboles et des drapeaux |
+| `LICENCES.txt` | Licences des polices, des symboles, des drapeaux et des listes de noms |
 
 Navigateur : iPhone sous iOS 16.4 ou plus, Chrome, Edge ou Firefox récents.
