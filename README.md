@@ -33,6 +33,8 @@ L'appli informe. Elle ne conseille pas d'acheter ou de vendre.
 
 Au-dessus de chaque colonne, une phrase dit où trouver le chiffre. Titre bleu foncé : obligatoire. Bleu clair : facultatif. Gris : calculé, ne pas toucher. Les colonnes Symbole et Couleur de la porte changent le dessin.
 
+Les colonnes Secteur, Alcool, Tabac, Jeux d'argent, Défense, Pétrole, gaz, charbon, Nucléaire et Crédit aux clients servent aux boutons « Éteins ce que tu évites ». Écris « oui », ou le montant des ventes en millions quand tu le connais.
+
 Pas de banque ni d'assurance dans cette feuille : leurs comptes ne se lisent pas de la même façon. Elles restent possibles à l'intérieur des fonds.
 
 ## Ajouter un fonds
@@ -45,7 +47,25 @@ Pas de banque ni d'assurance dans cette feuille : leurs comptes ne se lisent pas
 | Répartitions | Ses métiers et ses pays |
 | Sources | Le lien du rapport |
 
+La carte d'identité du fonds se remplit dans les colonnes Gestion, Indice, Réplication, Revenus, Risque de 1 à 7, Article SFDR, Label, PEA, Obligations vertes et Domicile. Une case vide s'affiche « non renseigné ».
+
+Quatre colonnes sont prévues pour la **performance** (1, 3 et 5 ans, et leur date). Vides, l'appli ne montre rien. Remplies, elle montre ce que seraient devenus 10 000 €. Prends la même date et la même monnaie pour tous les fonds.
+
 Avec **toutes** les lignes d'un fonds, laisse vides le nombre d'occupants et les quatre familles : l'appli les calcule. Pour une longue liste d'obligations, remplis la colonne Famille de la feuille Occupants avec « Prêt » et étire vers le bas.
+
+## Les boutons « Éteins ce que tu évites »
+
+- **Secteurs et prêts à intérêt** : l'appli prend le poids publié par le fonds (feuille Répartitions et colonnes des quatre familles).
+- **Sujets sensibles** : l'appli cherche parmi les occupants saisis, avec les « oui » de la feuille Annuaire. Pour le pétrole, elle compte aussi tout le secteur énergie. Plus la liste d'un fonds est complète, plus le résultat est juste.
+- **Ce que tu veux** : un drapeau vert se lève sur les fonds ou les entreprises qui ont tout ce qui est coché.
+
+Les secteurs et les sujets sensibles déjà remplis dans l'Annuaire sont un premier tri. Relis-les avant de diffuser l'appli.
+
+## Pour le bureau
+
+En bas des deux comparateurs : **Copier pour Excel** colle le tableau en termes de métier, **Imprimer ou PDF** sort une version claire sur papier blanc. Dans un face à face, **Copier ce résumé** donne le texte prêt à envoyer.
+
+Les face à face proposés sur l'accueil se choisissent dans la feuille **Réglages**, ligne « Face à face proposés ».
 
 ## Où trouver les données
 
@@ -56,6 +76,8 @@ Avec **toutes** les lignes d'un fonds, laisse vides le nombre d'occupants et les
 | Fonds : frais, nombre de lignes, dix premières lignes, métiers, pays | Rapport mensuel de la société de gestion |
 | Fonds : toutes les lignes | Rapport annuel ou semestriel, partie inventaire. Exemple : [Carmignac Patrimoine au 30 juin 2026](https://fonds.stuttgarter.de/product/FR0010135103/semiannualreport), à partir de la page 15 |
 | ETF : toutes les lignes | Site du gérant, rubrique positions ou composition |
+| Fonds : risque de 1 à 7, indice, réplication, revenus, PEA | DIC, le document d'informations clés |
+| Fonds : article SFDR, label | Prospectus ou fiche du fonds |
 
 ## Changer le nom ou l'adresse
 
